@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AllCalc Center</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f4f6f8;
+    text-align: center;
+}
+
+header {
+    background: #2d89ef;
+    color: white;
+    padding: 15px;
+    font-size: 22px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.box {
+    background: white;
+    margin: 15px auto;
+    padding: 20px;
+    max-width: 300px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+input {
+    padding: 8px;
+    width: 80%;
+    margin: 5px;
+}
+
+button {
+    padding: 10px 15px;
+    background: #2d89ef;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.result {
+    margin-top: 10px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>🚀 AllCalc Center</header>
+
+<div class="container">
+
+<!-- EMI Calculator -->
+<div class="box">
+<h3>💰 EMI Calculator</h3>
+<input type="number" id="loan" placeholder="Loan Amount"><br>
+<input type="number" id="rate" placeholder="Interest %"><br>
+<input type="number" id="months" placeholder="Months"><br>
+<button onclick="calcEMI()">Calculate</button>
+<div class="result" id="emiResult"></div>
+</div>
+
+<!-- Age Calculator -->
+<div class="box">
+<h3>🎂 Age Calculator</h3>
+<input type="date" id="dob"><br>
+<button onclick="calcAge()">Calculate</button>
+<div class="result" id="ageResult"></div>
+</div>
+
+</div>
+
+<script>
+function calcEMI() {
+    let P = document.getElementById("loan").value;
+    let R = document.getElementById("rate").value / 12 / 100;
+    let N = document.getElementById("months").value;
+
+    let emi = (P * R * Math.pow(1+R,N)) / (Math.pow(1+R,N)-1);
+    document.getElementById("emiResult").innerText = "EMI: ₹ " + emi.toFixed(2);
+}
+
+function calcAge() {
+    let dob = new Date(document.getElementById("dob").value);
+    let today = new Date();
+
+    let age = today.getFullYear() - dob.getFullYear();
+    document.getElementById("ageResult").innerText = "Age: " + age + " years";
+}
+</script>
+
+</body>
+</html>
